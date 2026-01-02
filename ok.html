@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anniversary Celebration - Izzan & Gita</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <script src="https://unpkg.com/alpinejs" defer></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap');
+        .font-aesthetic { font-family: 'Great Vibes', cursive; }
+        body { font-family: 'Montserrat', sans-serif; overflow-x: hidden; }
+        
+        /* Slide 1: Hero Background Romantis */
+        .hero-bg {
+            position: relative;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover; background-position: center; background-attachment: fixed;
+        }
+
+        /* Latar Belakang Abstrak Bergerak */
+        .abstract-moving-bg {
+            background: linear-gradient(135deg, #fff5f7 0%, #ffffff 25%, #fce7f3 50%, #ffffff 75%, #fff1f2 100%);
+            background-size: 400% 400%;
+            animation: gradientAnimation 15s ease infinite;
+        }
+
+        @keyframes gradientAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .single-frame {
+            width: 280px; height: 280px; object-fit: cover;
+            border-radius: 30px; border: 6px solid #f9a8d4;
+            box-shadow: 0 15px 30px rgba(244, 114, 182, 0.3);
+        }
+
+        .sparkle-container { position: relative; overflow: hidden; border-radius: 12px; border: 3px solid white; background: white; }
+        
+        .sticky-nav {
+            position: fixed; bottom: 0; left: 0; right: 0;
+            background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px);
+            border-top: 1px solid #fbcfe8; z-index: 100;
+        }
+
+        .img-gallery-item { width: 100%; height: 200px; object-fit: cover; transition: transform 0.3s; }
+        .img-gallery-item:hover { transform: scale(1.05); }
+
+        .star {
+            position: absolute; background: white; border-radius: 50%;
+            opacity: 0; animation: star-glow 4s infinite;
+        }
+        @keyframes star-glow {
+            0%, 100% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+    </style>
+</head>
+<body class="text-pink-900" x-data="{ 
+    open: false, 
+    audioPlaying: false,
+    celebrate() {
+        this.open = true;
+        this.audioPlaying = true;
+        $refs.bgMusic.play();
+        var duration = 3 * 1000;
+        var end = Date.now() + duration;
+        (function frame() {
+            confetti({ particleCount: 3, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#ffc0cb', '#ff69b4', '#ffffff'] });
+            confetti({ particleCount: 3, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#ffc0cb', '#ff69b4', '#ffffff'] });
+            if (Date.now() < end) { requestAnimationFrame(frame); }
+        }());
+    }
+}">
+
+    <div x-show="!open" class="fixed inset-0 bg-pink-50 z-[9999] flex flex-col items-center justify-center text-pink-600 p-4"
+        x-transition:leave="animate__animated animate__fadeOutUp animate__slow">
+        <div class="relative flex flex-col items-center">
+            <div class="animate__animated animate__heartBeat animate__infinite">
+                <i class="fas fa-envelope-open-heart text-7xl text-pink-400 mb-6"></i>
+            </div>
+            <p class="uppercase tracking-[0.3em] mb-4 text-xs font-semibold text-center">Dear Someone Special/p>
+            <h1 class="text-5xl md:text-6xl font-aesthetic my-4 text-pink-500 text-center">Rashyifa Ghita Amany</h1>
+            <button @click="celebrate()" class="px-12 py-4 bg-pink-500 text-white rounded-full shadow-xl hover:scale-110 transition-all font-bold tracking-widest uppercase text-sm mt-4">Buka Cerita </button>
+        </div>
+    </div>
+
+    <audio x-ref="bgMusic" loop>
+        <source src="ytmp3free.cc_mawar-jingga-juicy-luicy-piano-cover-youtubemp3free.org.mp3" type="audio/mpeg">
+    </audio>
+
+    <div x-show="open">
+        <section id="home" class="h-screen flex flex-col items-center justify-center text-center text-white hero-bg px-6">
+            <div id="star-container" class="absolute inset-0 pointer-events-none"></div>
+            <div class="relative z-10">
+                <p class="uppercase tracking-[0.5em] mb-4 text-sm font-bold animate__animated animate__fadeInDown">Happy Anniversary</p>
+                <h1 class="text-7xl md:text-8xl font-aesthetic my-6 text-pink-100 drop-shadow-lg">cantiknya izzan</h1>
+                <div class="max-w-md mt-6 p-8 bg-black/20 backdrop-blur-md rounded-3xl border border-white/30 shadow-2xl">
+                    <p class="italic text-lg leading-relaxed font-light">"pada hari Minggu tanggal 5 januari 2025 telah  terjalinnya asmara antara kedua pihak antara lain (PIHAK PERTAMA) Izzan Muhammad Hafizh,dan (PIHAK KEDUA) Rashyfa ghita Amany meninjau dari hasil pembahasan intens selama 1 jam 24 menit 37 detik ,dengan ini berjanji mulai detik ini akan mencintai satu sama lain. "</p>
+                    <p class="text-sm font-semibold uppercase tracking-widest text-pink-100 mt-4">Bandung & Bali 5 Januari 2025</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="abstract-moving-bg">
+            <section id="pasangan" class="py-24 px-6">
+                <div class="max-w-4xl mx-auto flex flex-col items-center">
+                    <h2 class="text-5xl font-aesthetic text-center text-pink-500 mb-12">The Happy Couple</h2>
+                    <div class="relative mb-8">
+                        <img src="https://image2url.com/r2/default/images/1767342385552-e9b1dabe-bd2b-4e39-8b38-881d9ef901d8.jpeg" class="single-frame">
+                        <div class="absolute -bottom-4 -right-4 bg-pink-500 text-white p-4 rounded-full shadow-lg">
+                            <i class="fas fa-heart text-xl"></i>
+                        </div>
+                    </div>
+                    <div class="text-center max-w-lg bg-white/40 p-6 rounded-2xl backdrop-blur-sm">
+                        <h3 class="text-4xl font-aesthetic text-pink-600 mb-4">Rashyfa Ghita Amany</h3>
+                        <p class="text-pink-800 leading-relaxed italic">"Terima kasih telah menjadi bagian dari perjalanan luar biasa ini. Semoga kita bisa terus melangkah bersama selamanya."</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-24 px-6">
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="text-5xl font-aesthetic text-center text-pink-500 mb-16">Our Journey</h2>
+                    <div class="relative border-l-2 border-pink-200 ml-4 md:ml-0 md:flex md:border-l-0 md:justify-between md:gap-4">
+                        <div class="mb-10 ml-6 md:ml-0 text-center">
+                            <div class="bg-pink-400 text-white w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg"><i class="fas fa-eye"></i></div>
+                            <h4 class="font-bold text-pink-600">Pertama Bertemu</h4>
+                            <p class="text-sm italic text-pink-800">Menjadikan hal yang awalnya mustahil berubah menjadi mungkin.</p>
+                        </div>
+                        <div class="mb-10 ml-6 md:ml-0 text-center">
+                            <div class="bg-pink-500 text-white w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg"><i class="fas fa-hand-holding-heart"></i></div>
+                            <h4 class="font-bold text-pink-600">Komitmen</h4>
+                            <p class="text-sm italic text-pink-800">Bertahan sejauh ini bukan perkara sederhana, tapi cinta kita selalu memberi alasan.</p>
+                        </div>
+                        <div class="mb-10 ml-6 md:ml-0 text-center">
+                            <div class="bg-pink-600 text-white w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg"><i class="fas fa-infinity"></i></div>
+                            <h4 class="font-bold text-pink-600">Selamanya</h4>
+                            <p class="text-sm italic text-pink-800">Semoga langkah kita selalu seiring, dari hari ini hingga hari tua.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-24 px-6">
+                <div class="max-w-2xl mx-auto bg-white/60 backdrop-blur-md p-10 rounded-[2.5rem] shadow-2xl border-t-8 border-pink-400 text-center">
+                    <i class="fas fa-envelope-open-text text-5xl text-pink-300 mb-6"></i>
+                    <h3 class="text-4xl font-aesthetic text-pink-500 mb-6">Sebuah Pesan Kecil</h3>
+                    <p class="text-pink-800 leading-relaxed italic text-lg">
+                        "Terima kasih telah bersabar dengan segala kekuranganku, telah tertawa di setiap candaan garingku, dan tetap tinggal saat dunia terasa berat. Kamu bukan hanya pasanganku, kamu adalah rumahku."
+                    </p>
+                    <p class="mt-8 font-aesthetic text-3xl text-pink-500">- Dari Hatiku yang Terdalam</p>
+                </div>
+            </section>
+
+            <section id="acara" class="py-24 px-6">
+                <div class="max-w-xl mx-auto bg-white/60 backdrop-blur-md p-10 rounded-3xl border-2 border-pink-100 text-center shadow-lg">
+                    <div class="text-pink-400 text-5xl mb-6"><i class="fas fa-utensils"></i></div>
+                    <h3 class="text-3xl font-aesthetic text-pink-500 mb-4">Anniversary Dinner</h3>
+                    <p class="font-bold text-xl text-pink-900">Minggu, 4 January 2026</p>
+                    <p class="text-pink-500 mt-2">Pukul 18.00 WIB - Selesai</p>
+                    <p class="mt-4 text-sm italic text-pink-400">Lisung Dulang Resto, Dago</p>
+                </div>
+            </section>
+
+            <section id="galeri" class="py-24 px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-5xl font-aesthetic text-pink-500">Semua Tentang Kita</h2>
+                    <div class="h-px w-24 bg-pink-300 mx-auto mt-6"></div>
+                </div>
+                
+                <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                    <div class="col-span-2 row-span-2 sparkle-container shadow-md">
+                        <img src="https://image2url.com/r2/default/images/1767343135052-aea5064d-eb9f-48b1-9aee-b98d8d417e3d.jpeg" class="w-full h-full object-cover">
+                    </div>
+                    <div class="sparkle-container shadow-md"><img src="https://image2url.com/r2/default/images/1767343050610-ecac2c04-f378-471f-bacb-fbea1d76513f.jpeg" class="img-gallery-item"></div>
+                    <div class="sparkle-container shadow-md"><img src="https://image2url.com/r2/default/images/1767343077430-a5e98cad-c0f2-4216-b157-ae19ba7cf5a1.jpeg" class="img-gallery-item"></div>
+                    <div class="sparkle-container shadow-md"><img src="https://image2url.com/r2/default/images/1767343110484-9751cd83-0b4c-45a3-865b-df7940a5b6c0.jpeg" class="img-gallery-item"></div>
+                    <div class="sparkle-container shadow-md"><img src="https://image2url.com/r2/default/images/1767342901762-48f44585-0202-4bda-aa79-70a1ee34bd6d.jpeg" class="img-gallery-item"></div>
+                    <div class="sparkle-container shadow-md"><img src="https://image2url.com/r2/default/images/1767343028304-d0b251ea-4b3c-4361-a514-ea3534145da4.jpeg" class="img-gallery-item"></div>
+                    <div class="sparkle-container shadow-md"><img src="https://image2url.com/r2/default/images/1767342999466-022df629-ae41-4488-989a-39b8b709f95f.jpeg" class="img-gallery-item"></div>
+                    <div class="sparkle-container shadow-md"><img src="https://image2url.com/r2/default/images/1767342977420-ebb46409-1489-43c4-8ea7-913d35849202.jpeg" class="img-gallery-item"></div>
+                    <div class="sparkle-container shadow-md"><img src="https://image2url.com/r2/default/images/1767342959270-55e0640a-93a9-4113-9507-7d6863a07f0a.jpeg" class="img-gallery-item"></div>
+                    <div class="sparkle-container shadow-md"><img src="https://image2url.com/r2/default/images/1767342935733-d27515aa-b101-4d36-8b5e-613e3b7aa18f.jpeg" class="img-gallery-item"></div>
+                </div>
+            </section>
+
+            <footer class="py-32 px-6 text-center mb-16">
+                <h2 class="text-6xl font-aesthetic text-pink-500">Izzan & Gita</h2>
+                <p class="text-pink-400 text-sm tracking-[0.5em] mt-6 uppercase font-bold">Forever & Always</p>
+            </footer>
+        </div>
+
+        <nav class="sticky-nav grid grid-cols-4 text-pink-400 py-4 text-center text-xl">
+            <a href="#home" class="hover:text-pink-600"><i class="fas fa-home"></i></a>
+            <a href="#pasangan" class="hover:text-pink-600"><i class="fas fa-heart"></i></a>
+            <a href="#acara" class="hover:text-pink-600"><i class="fas fa-calendar-alt"></i></a>
+            <a href="#galeri" class="hover:text-pink-600"><i class="fas fa-images"></i></a>
+        </nav>
+
+        <button @click="audioPlaying ? $refs.bgMusic.pause() : $refs.bgMusic.play(); audioPlaying = !audioPlaying"
+            class="fixed bottom-24 right-4 bg-pink-500 text-white w-12 h-12 rounded-full shadow-2xl z-50 flex items-center justify-center transition active:scale-90 animate-bounce">
+            <i :class="audioPlaying ? 'fas fa-pause' : 'fas fa-music'"></i>
+        </button>
+    </div>
+
+    <script>
+        // Efek bintang kelap-kelip di slide 1
+        const container = document.getElementById('star-container');
+        for (let i = 0; i < 40; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 4 + 2;
+            star.style.width = `${size}px`; star.style.height = `${size}px`;
+            star.style.left = `${Math.random() * 100}%`; star.style.top = `${Math.random() * 100}%`;
+            star.style.animationDelay = `${Math.random() * 4}s`;
+            container.appendChild(star);
+        }
+
+        // Efek kilau saat mouse bergerak di atas foto galeri
+        document.querySelectorAll('.sparkle-container').forEach(el => {
+            el.addEventListener('mousemove', (e) => {
+                const sparkle = document.createElement('div');
+                sparkle.style.position = 'absolute'; sparkle.style.width = '4px'; sparkle.style.height = '4px';
+                sparkle.style.backgroundColor = '#f9a8d4'; sparkle.style.borderRadius = '50%';
+                sparkle.style.pointerEvents = 'none';
+                sparkle.style.left = e.offsetX + 'px'; sparkle.style.top = e.offsetY + 'px';
+                sparkle.style.boxShadow = '0 0 10px #f9a8d4';
+                el.appendChild(sparkle);
+                setTimeout(() => sparkle.remove(), 800);
+            });
+        });
+    </script>
+</body>
+</html>
